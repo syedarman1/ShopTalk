@@ -30,7 +30,7 @@ module.exports = {
           DEFAULT: "hsl(var(--accent))",
           foreground: "hsl(var(--accent-foreground))",
         },
-        shopify: { DEFAULT: "#008060", light: "#95bf47" },
+        shopify: { DEFAULT: "#008060", light: "#00684f" },
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -38,7 +38,7 @@ module.exports = {
         sm: "calc(var(--radius) - 4px)",
       },
       fontFamily: {
-        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
+        mono: ["ui-monospace", "monospace"],
       },
     },
   },

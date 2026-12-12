@@ -1,35 +1,39 @@
 "use client";
 import { MotionConfig } from "framer-motion";
+import { ChartNoAxesCombined, Package, Receipt, Users, ArrowUpRight, Store } from "lucide-react";
 import { useDemo } from "../lib/useDemo";
 import Header from "../components/Header";
 import ResultPanel from "../components/ResultPanel";
-import ActivityLog from "../components/ActivityLog";
 import ChatPanel from "../components/ChatPanel";
 
-// Demo-only dashboard: a self-contained visual on mock data (see lib/demoData.mjs).
-// It never connects to a backend or shows real store data — that flows only to Poke.
-export default function Dashboard() {
-  const { activity, latest, stores, chat, typing, questions, runQuestion } = useDemo();
+const icons = { sales: ChartNoAxesCombined, orders: Receipt, products: Package, customers: Users };
 
+export default function Dashboard() {
+  const { activity, latest, stores, chat, typing, questions, runQuestion, reset, selected } = useDemo();
   return (
     <MotionConfig reducedMotion="user">
-      <div className="flex h-screen flex-col">
-        <Header stores={stores} demo />
-        <main className="grid flex-1 grid-cols-1 gap-4 overflow-hidden p-4 lg:grid-cols-[360px_1fr_320px]">
-          <section className="overflow-hidden rounded-lg border border-border bg-card p-4">
-            <ChatPanel chat={chat} typing={typing} questions={questions} runQuestion={runQuestion} />
-          </section>
-          <section className="overflow-auto rounded-lg border border-border bg-card p-6">
+      <Header activity={activity} reset={reset} />
+      <main className="workspace">
+        <ChatPanel chat={chat} typing={typing} />
+        <section className="workspace-side">
+          <div className="intro">
+            <h1>Text your store<span>.</span></h1>
+            <p>Choose a question to see how Poke replies in iMessage.</p>
+          </div>
+          <div className="prompts">
+            {questions.map(({ id, question, event }) => {
+              const Icon = icons[event.type];
+              return <button key={id} aria-pressed={selected === id} onClick={() => runQuestion(id)}>
+                <Icon size={18}/>{question}<ArrowUpRight size={16} className="ml-auto"/>
+              </button>;
+            })}
+          </div>
+          <div className="report">
+            <div className="store-line"><Store size={16}/>{stores[0].label}<span>Sample data</span></div>
             <ResultPanel latest={latest} />
-          </section>
-          <aside className="overflow-auto rounded-lg border border-border bg-card p-2">
-            <h2 className="px-2 py-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">
-              Activity
-            </h2>
-            <ActivityLog activity={activity} />
-          </aside>
-        </main>
-      </div>
+          </div>
+        </section>
+      </main>
     </MotionConfig>
   );
 }

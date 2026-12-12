@@ -5,10 +5,12 @@ import { DEMO_SCRIPT, DEMO_STORES } from "./demoData.mjs";
 import { composeDemoState } from "./demoSequencer.mjs";
 
 // ms after the question bubble that each phase fires.
-const PHASE_DELAYS = { typing: 600, reply: 1800, result: 2200 };
+const PHASE_DELAYS = { typing: 160, reply: 750, result: 820 };
+
+const opening = [{ step: DEMO_SCRIPT[1], ts: 0 }, { step: DEMO_SCRIPT[0], ts: 0 }];
 
 export function useDemo() {
-  const [history, setHistory] = useState([]); // [{ step, ts }] completed exchanges
+  const [history, setHistory] = useState(opening); // [{ step, ts }] completed exchanges
   const [current, setCurrent] = useState(null); // { step, phase, ts } | null
   const currentRef = useRef(null); // mirror of `current` for reads inside runQuestion
   const timersRef = useRef([]);
@@ -51,6 +53,12 @@ export function useDemo() {
 
   useEffect(() => clearTimers, [clearTimers]); // clear timers on unmount
 
+  function reset() {
+    clearTimers();
+    setPhase(null);
+    setHistory(opening);
+  }
+
   const { chat, typing, latest, activity } = composeDemoState(history, current);
   return {
     activity,
@@ -58,7 +66,9 @@ export function useDemo() {
     stores: DEMO_STORES,
     chat,
     typing,
-    questions: DEMO_SCRIPT.map((s) => ({ id: s.id, question: s.question })),
+    questions: DEMO_SCRIPT,
+    selected: current?.step.id ?? opening.at(-1).step.id,
+    reset,
     runQuestion,
   };
 }

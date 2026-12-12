@@ -1,6 +1,6 @@
 "use client";
-import { useRef, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useRef, useState, useMemo } from "react";
+
 import { buildRevenueChart } from "../lib/revenueChart.mjs";
 import { money } from "../lib/format.mjs";
 
@@ -8,10 +8,10 @@ const VIEW_W = 560;
 const VIEW_H = 180;
 
 export default function RevenueChart({ points, currency = "USD" }) {
-  const reduce = useReducedMotion();
+
   const svgRef = useRef(null);
   const [hover, setHover] = useState(null);
-  const chart = buildRevenueChart(points, { width: VIEW_W, height: VIEW_H });
+  const chart = useMemo(() => buildRevenueChart(points, { width: VIEW_W, height: VIEW_H }), [points]);
   if (!chart.linePath) return null;
 
   const fmt = (v) => money(v, currency, { maximumFractionDigits: 0 });
@@ -37,7 +37,7 @@ export default function RevenueChart({ points, currency = "USD" }) {
         onPointerMove={onMove}
         onPointerLeave={() => setHover(null)}
         role="img"
-        aria-label="Revenue today compared with yesterday"
+        aria-label="Hourly sales today compared with yesterday"
       >
         <defs>
           <linearGradient id="revFill" x1="0" y1="0" x2="0" y2="1">
@@ -55,13 +55,12 @@ export default function RevenueChart({ points, currency = "USD" }) {
 
         {chart.prevPath && (
           <path d={chart.prevPath} className="text-muted-foreground" fill="none"
-            stroke="currentColor" strokeOpacity="0.45" strokeWidth="1.5" strokeDasharray="4 4" />
+            stroke="currentColor" strokeOpacity="0.7" strokeWidth="1.5" strokeDasharray="4 4" />
         )}
 
-        <motion.path d={chart.linePath} fill="none" stroke="#008060" strokeWidth="2.5"
+        <path d={chart.linePath} fill="none" stroke="#008060" strokeWidth="2.5"
           strokeLinejoin="round" strokeLinecap="round"
-          initial={reduce ? false : { pathLength: 0 }} animate={{ pathLength: 1 }}
-          transition={{ duration: 0.7, ease: "easeOut" }} />
+          />
 
         {hover && (
           <g>

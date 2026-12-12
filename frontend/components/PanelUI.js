@@ -2,8 +2,8 @@
 
 const TONES = {
   success: "bg-shopify/15 text-shopify-light",
-  warn: "bg-amber-500/15 text-amber-400",
-  danger: "bg-rose-500/15 text-rose-400",
+  warn: "bg-amber-500/15 text-amber-800",
+  danger: "bg-rose-500/15 text-rose-700",
   muted: "bg-muted text-muted-foreground",
 };
 

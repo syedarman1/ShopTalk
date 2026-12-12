@@ -1,28 +1,21 @@
 "use client";
+import { useRef } from "react";
+import { History, RotateCcw, X } from "lucide-react";
+import ActivityLog from "./ActivityLog";
 
-export default function Header({ stores, demo }) {
+export default function Header({ activity, reset }) {
+  const dialog = useRef(null);
   return (
-    <header className="flex items-center justify-between border-b border-border bg-card/40 px-5 py-3">
-      <div>
-        <h1 className="text-base font-semibold tracking-tight">ShopTalk</h1>
-        <p className="text-xs text-muted-foreground">
-          Ask questions about your Shopify stores in plain English.
-        </p>
-      </div>
-
-      <div className="flex items-center gap-3">
-        {demo && (
-          <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs font-medium text-amber-400">
-            Demo · sample data
-          </span>
-        )}
-        <div className="flex items-center gap-2 rounded-full border border-border bg-card/60 px-3 py-1.5">
-          <span className="inline-flex h-2 w-2 rounded-full bg-shopify-light" />
-          <span className="text-xs text-muted-foreground">
-            {stores.length} {stores.length === 1 ? "store" : "stores"}
-          </span>
-        </div>
-      </div>
+    <header className="mast">
+      <div className="brand"><img src="/icon.svg" width="34" height="34" alt=""/>ShopTalk</div>
+      <span className="demo-label">Interactive demo</span>
+      <button onClick={() => dialog.current.showModal()}><History size={16}/>Activity</button>
+      <button onClick={reset} aria-label="Reset demo"><RotateCcw size={15}/><span>Reset demo</span></button>
+      <dialog ref={dialog} aria-labelledby="activity-title">
+        <div className="flex justify-between items-center mb-3"><h2 id="activity-title" className="font-semibold">Demo activity</h2>
+        <button aria-label="Close activity" onClick={() => dialog.current.close()}><X size={18}/></button></div>
+        <ActivityLog activity={activity} />
+      </dialog>
     </header>
   );
 }

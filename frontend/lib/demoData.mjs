@@ -14,7 +14,7 @@ export const DEMO_SCRIPT = [
   {
     id: "sales-today",
     question: "How much did I sell today?",
-    reply: "You've made 2,480.00 USD across 18 orders today — average order 137.78 USD. 📈",
+    reply: "You’re at $2,480 today, up 18% from yesterday. That’s 18 orders averaging $137.78.",
     event: {
       type: "sales",
       tool: "get_sales",
@@ -51,7 +51,7 @@ export const DEMO_SCRIPT = [
   {
     id: "recent-orders",
     question: "Show my last 5 orders",
-    reply: "Here are your 5 most recent orders — 2 are still unfulfilled.",
+    reply: "Of your last 5 orders, #1042 and #1040 still need shipping. The other 3 are fulfilled.",
     event: {
       type: "orders",
       tool: "get_orders",
@@ -68,8 +68,8 @@ export const DEMO_SCRIPT = [
   },
   {
     id: "top-products",
-    question: "What are my products?",
-    reply: "Your catalog — the Trail Hoodie is your hero product and it's low on stock (7 left).",
+    question: "What’s low in stock?",
+    reply: "Only 7 Trail Hoodies left. All other active products have at least 23 units in stock.",
     event: {
       type: "products",
       tool: "search_products",
@@ -86,8 +86,8 @@ export const DEMO_SCRIPT = [
   },
   {
     id: "repeat-customers",
-    question: "Who are my repeat customers?",
-    reply: "Your top repeat customers by spend 👇",
+    question: "Who keeps coming back?",
+    reply: "Ada Lovelace leads with 12 orders and $1,840 spent. Grace Hopper follows with 9 orders.",
     event: {
       type: "customers",
       tool: "search_customers",

@@ -27,8 +27,8 @@ function DeltaBadge({ pct }) {
   }
   const up = pct > 0;
   return (
-    <span className={`inline-flex items-center gap-1 text-sm font-medium ${up ? "text-shopify-light" : "text-rose-400"}`}>
-      {up ? "▲" : "▼"} {Math.abs(pct).toFixed(0)}% vs yesterday
+    <span className={`inline-flex items-center gap-1 text-sm font-medium ${up ? "text-shopify-light" : "text-rose-700"}`}>
+      {up ? "↗" : "▼"} {Math.abs(pct).toFixed(0)}% vs yesterday
     </span>
   );
 }
@@ -56,7 +56,7 @@ function Sales({ detail }) {
         <DeltaBadge pct={pct} />
       </div>
 
-      <div className="text-4xl font-semibold tracking-tight">{fmtMoney(byCurrency)}</div>
+      <div className="text-4xl font-semibold tracking-tight leading-none">{fmtMoney(byCurrency)}</div>
 
       {hasChart && <RevenueChart points={points} currency={cur} />}
 
@@ -240,14 +240,14 @@ function renderResult(latest) {
 export default function ResultPanel({ latest }) {
   const key = latest ? `${latest.tool}:${latest.message}` : "empty";
   return (
-    <AnimatePresence mode="wait">
+    <AnimatePresence initial={false}>
       <motion.div
         key={key}
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -8 }}
-        transition={{ duration: 0.25 }}
-        className="h-full"
+
+        transition={{ duration: 0.16 }}
+        className="report-body"
       >
         {renderResult(latest)}
       </motion.div>

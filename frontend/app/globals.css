@@ -2,49 +2,89 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Cursor-style theme: neutral dark graphite, near-monochrome, flat.
-   shadcn/ui-style HSL CSS variables (hue saturation% lightness%). */
 :root {
-  --background: 220 7% 9%;
-  --foreground: 220 9% 88%;
-  --card: 220 7% 11%;
-  --card-foreground: 220 9% 88%;
-  --muted: 220 6% 16%;
-  --muted-foreground: 220 6% 55%;
-  --border: 220 6% 18%;
-  --input: 220 6% 18%;
-  --ring: 220 8% 50%;
-  --primary: 220 9% 82%;
-  --primary-foreground: 220 12% 12%;
-  --accent: 165 100% 25%;
-  --accent-foreground: 220 12% 12%;
-  --radius: 0.5rem;
+  --foreground: 159 27% 12%;
+  --muted: 150 14% 94%;
+  --muted-foreground: 158 9% 39%;
+  --border: 154 14% 86%;
+  --green: #007657;
+  --radius: 12px;
 }
-
-* {
-  border-color: hsl(var(--border));
+* { border-color: hsl(var(--border)); }
+body { background:#f8faf8; color:hsl(var(--foreground)); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; -webkit-font-smoothing:antialiased }
+button { transition:background .16s,border-color .16s }
+button:focus-visible { outline:3px solid #3896ed; outline-offset:3px }
+.mast,.brand,.mast button,.prompts button,.store-line,.status,.contact strong { display:flex; align-items:center; gap:9px }
+.mast { padding:0 max(5%,calc((100% - 1190px)/2)); height:76px; background:white; border-bottom:1px solid #e2e8e4; font-size:13px; font-weight:500 }
+.brand { font-size:23px; font-weight:700; letter-spacing:-1px }
+.demo-label { margin-right:auto; margin-left:10px; padding-left:18px; border-left:1px solid #dce3df; color:#64746d }
+.mast button { padding:9px 13px; border-radius:10px }
+.mast > button:last-of-type { border:1px solid #dce3df }
+.mast button:hover { background:#f0f5f2 }
+dialog { margin:auto; width:min(460px,95vw); padding:18px; color:inherit; border-radius:20px; box-shadow:0 15px 80px #00271924 }
+dialog::backdrop { background:#0d2a2359 }
+.workspace { display:grid; grid-template-columns: 44% minmax(0,1fr); gap:6%; width:min(90%,1190px); margin:clamp(24px,5vh,72px) auto; align-items:center }
+.stage { position:relative; isolation:isolate; overflow:hidden; display:grid; place-items:center; background:radial-gradient(ellipse at 70% 0%,#e4f8c7,transparent 65%),linear-gradient(150deg,#c8f2dc,#87d9bd); border-radius:30px; min-height:100%; padding:36px 0 }
+.stage:before { content:""; position:absolute; inset:0; z-index:-1; background:repeating-radial-gradient(circle at -30% 105%,transparent 0 29px,#fff6 30px,transparent 31px) }
+.device { position:relative; background:white; width:min(83%,322px); height:604px; display:flex; flex-direction:column; border:7px solid #171a19; border-radius:49px; overflow:hidden; box-shadow:0 0 0 2px #73817e,0 0 0 3px #ccd6cf,0 24px 38px -12px #134b3e61; color:#131416 }
+.status { padding:11px 22px 4px; font-size:14px; font-weight:600; gap:5px; background:#f8f8fa }
+.status i { margin-right:auto; position:relative }
+.status:before { content:""; background:#121413; width:89px; height:24px; position:absolute; top:9px; left:50%; transform:translateX(-50%); border-radius:50px }
+.contact { background:#f8f8fa; border-bottom:1px solid #e8e8ec; padding:10px 0; display:grid; justify-items:center; gap:4px }
+.contact div { background:linear-gradient(#414b50,#121415); border-radius:50%; padding:11px; color:white }
+.contact strong { font-size:13px; gap:2px }
+.thread { padding:17px 14px; flex:1; overflow:auto; scrollbar-width:none; overscroll-behavior:contain }
+.stamp { text-align:center; font-size:11px; font-weight:500; color:#727279; margin-bottom:13px }
+.bubble { width:fit-content; max-width:86%; padding:9px 13px; font-size:15px; letter-spacing:-.22px; line-height:1.33; background:#e9e9ed; border-radius:19px 19px 19px 5px; margin-bottom:11px }
+.bubble.user { margin-left:auto; color:white; background:#0878ed; border-radius:19px 19px 5px 19px }
+.home-bar { width:108px; height:4px; margin:12px auto 8px; background:black; border-radius:5px }
+.intro h1 { font-size:clamp(40px,4vw,62px); font-weight:600; letter-spacing:-.062em; line-height:1.1 }
+.intro span { color:var(--green) }
+.intro p { color:#566a62; margin:10px 0 22px; font-size:16px }
+.prompts { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:22px }
+.prompts button { background:white; border:1px solid #dbe5df; border-radius:13px; padding:14px; font-size:14px; font-weight:500; text-align:left; letter-spacing:-.2px }
+.prompts svg { flex-shrink:0; color:var(--green) }
+.prompts button:hover { background:#f0f8f4; border-color:#78ba9e }
+.prompts button[aria-pressed=true] { color:#005e46; background:#e2f6ed; border-color:#008060 }
+.report { background:white; border:1px solid #dee6e1; box-shadow:0 5px 16px #123e2606; border-radius:20px; overflow:hidden; min-height:437px }
+.store-line { padding:15px 22px; border-bottom:1px solid #e9eeeb; font-size:14px; font-weight:600 }
+.store-line span { margin-left:auto; color:#52645d; font-size:12px; font-weight:400 }
+.report-body { padding:20px 23px; font-variant-numeric:tabular-nums }
+.report-body .uppercase { text-transform:none; letter-spacing:0 }
+.report-body .font-mono { font-family:inherit }
+@media(max-width:1110px){
+ .workspace { width:94%; gap:3%; grid-template-columns:41% minmax(0,1fr) }
+ .prompts button { padding:12px 9px; font-size:13px; gap:6px }
+ .prompts svg:last-child { display:none }
 }
-
-html,
-body {
-  height: 100%;
-}
-
-body {
-  background-color: hsl(var(--background));
-  color: hsl(var(--foreground));
-  -webkit-font-smoothing: antialiased;
-}
-
-/* Thin, dark scrollbars to match the theme. */
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-::-webkit-scrollbar-thumb {
-  background: hsl(var(--border));
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
+@media(max-width:850px){
+ .mast { height:60px; padding:0 4%; gap:4px }
+ .mast button { padding:9px }
+ .brand { font-size:20px; margin-right:auto }
+ .brand img { width:29px }
+ .demo-label,.mast button span { display:none }
+ .workspace { display:flex; flex-direction:column; width:min(92%,580px); margin:20px auto; gap:16px }
+ .workspace-side { display:contents }
+ .intro { order:-1; text-align:center }
+ .intro h1 { font-size:36px }
+ .intro p { font-size:14px; margin:6px 0 0 }
+ .stage,.prompts,.report { width:100% }
+ .stage { padding:16px 0 0; border-radius:20px; min-height:0 }
+ .device { width:min(92%,370px); height:clamp(274px,40svh,385px); border-radius:32px 32px 0 0; border-width:5px 5px 0 }
+ .status,.home-bar,.stamp { display:none }
+ .contact { padding:7px; display:flex; justify-content:center; gap:7px }
+ .contact div { padding:5px }
+ .contact div svg { width:16px; height:16px }
+ .bubble { font-size:14px; margin-bottom:8px; padding:7px 11px }
+ .thread { padding:12px }
+ .prompts { margin:0; gap:7px }
+ .prompts button { line-height:1.3; padding:10px; min-height:52px }
+ .report { min-height:0 }
+ .report-body,.store-line { padding:14px }
+ .report-body .text-sm { font-size:12px }
+ .report-body .gap-3 { gap:6px }
+ .report-body .w-24,.report-body .w-28,.report-body .w-14 { width:auto }
+ .report-body .text-lg { font-size:15px }
+ .report-body .text-xs { font-size:11px }
+ .report-body .gap-4 { gap:5px }
 }
