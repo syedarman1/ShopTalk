@@ -14,7 +14,7 @@ export default function Dashboard() {
     <MotionConfig reducedMotion="user">
       <Header activity={activity} reset={reset} />
       <main className="workspace">
-        <ChatPanel key={session} chat={chat} typing={typing} runQuestion={runQuestion} />
+        <ChatPanel questions={questions} key={session} chat={chat} typing={typing} runQuestion={runQuestion} />
         <section className="workspace-side">
           <div className="intro">
             <h1>Text your store<span>.</span></h1>

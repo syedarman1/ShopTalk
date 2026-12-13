@@ -24,27 +24,58 @@ button:focus-visible { outline:3px solid #3896ed; outline-offset:3px }
 dialog { margin:auto; width:min(460px,95vw); padding:18px; color:inherit; border-radius:20px; box-shadow:0 15px 80px #00271924 }
 dialog::backdrop { background:#0d2a2359 }
 .workspace { display:grid; grid-template-columns: 44% minmax(0,1fr); gap:6%; width:min(90%,1190px); margin:clamp(24px,5vh,72px) auto; align-items:center }
-.stage { position:relative; isolation:isolate; overflow:hidden; display:grid; place-items:center; background:radial-gradient(ellipse at 70% 0%,#e4f8c7,transparent 65%),linear-gradient(150deg,#c8f2dc,#87d9bd); border-radius:30px; min-height:100%; padding:36px 0 }
-.stage:before { content:""; position:absolute; inset:0; z-index:-1; background:repeating-radial-gradient(circle at -30% 105%,transparent 0 29px,#fff6 30px,transparent 31px) }
-.device { position:relative; background:white; width:min(83%,322px); height:604px; display:flex; flex-direction:column; border:7px solid #171a19; border-radius:49px; overflow:hidden; box-shadow:0 0 0 2px #73817e,0 0 0 3px #ccd6cf,0 24px 38px -12px #134b3e61; color:#131416 }
-.status { padding:11px 22px 4px; font-size:14px; font-weight:600; gap:5px; background:#f8f8fa }
-.status i { margin-right:auto; position:relative }
-.status:before { content:""; background:#121413; width:89px; height:24px; position:absolute; top:9px; left:50%; transform:translateX(-50%); border-radius:50px }
-.contact { background:#f8f8fa; border-bottom:1px solid #e8e8ec; padding:10px 0; display:grid; justify-items:center; gap:4px }
-.contact div { background:linear-gradient(#414b50,#121415); border-radius:50%; padding:11px; color:white }
-.contact strong { font-size:13px; gap:2px }
-.thread { padding:17px 14px; flex:1; overflow:auto; scrollbar-width:none; overscroll-behavior:contain }
-.stamp { text-align:center; font-size:11px; font-weight:500; color:#727279; margin-bottom:13px }
-.bubble { width:fit-content; max-width:86%; padding:9px 13px; font-size:15px; letter-spacing:-.22px; line-height:1.33; background:#e9e9ed; border-radius:19px 19px 19px 5px; margin-bottom:11px }
-.bubble.user { margin-left:auto; color:white; background:#0878ed; border-radius:19px 19px 5px 19px }
-.home-bar { width:108px; height:4px; margin:12px auto 8px; background:black; border-radius:5px }
-.bubble { overflow-wrap:anywhere }
-.composer { display:flex; align-items:center; border:1px solid #c5c9cf; padding:4px 4px 4px 15px; border-radius:28px; margin:4px 14px 10px }
-.composer:focus-within { border-color:#0878ed; box-shadow:0 0 0 2px #0878ed22 }
+.stage {
+  display:grid; place-items:center; min-height:100%; isolation:isolate;
+  border-radius:32px; padding:30px 0;
+  background:radial-gradient(ellipse at 12% 4%, #efffe3, transparent 60%),
+    radial-gradient(ellipse at 90% 90%, #9cdacb, transparent 60%), #d4f2e4;
+}
+.handset {
+  position:relative; width:min(88%,352px); padding:3px; border-radius:56px;
+  background:linear-gradient(115deg,#626966,#fafefa 8%,#939896 20%,#ced3cf 60%,#787d7c 84%,#fff 96%,#777);
+  box-shadow:0 0 0 1px #626965,0 3px 4px #17372f26,0 24px 34px -15px #123d3590;
+}
+.handset:before,.handset:after { content:""; position:absolute; width:3px; border-radius:4px; background:#828884; z-index:-1 }
+.handset:before { left:-3px; top:146px; height:43px; box-shadow:0 56px #828884 }
+.handset:after { right:-3px; top:191px; height:72px }
+.device {
+  --screen:#fff; --ink:#17181c; --sub:#6b707b; --incoming:#e9e9ee; --line:#d4d5da; --bar:#f7f8fb;
+  position:relative; display:flex; flex-direction:column; height:clamp(600px,73vh,686px);
+  border:6px solid #090a0c; border-radius:53px; overflow:hidden;
+  color:var(--ink); background:var(--screen); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+.device[data-night=true] {
+  --screen:#101114; --ink:#fafafb; --sub:#a9abb6; --incoming:#2b2c31; --line:#404249; --bar:#191a1f;
+}
+.status { padding:13px 24px 7px 30px; font-size:14px; font-weight:600; gap:5px; background:var(--bar) }
+.status i { margin-right:auto }
+.status:before { content:""; background:#020203; width:93px; height:25px; position:absolute; top:10px; left:50%; transform:translateX(-50%); border-radius:50px }
+.status:after { content:""; position:absolute; top:18px; left:calc(50% + 27px); width:8px; height:8px; border-radius:50%; background:radial-gradient(circle at 65% 35%,#384476,#141423 50%,#080911) }
+.contact { display:flex; align-items:center; background:var(--bar); border-bottom:1px solid var(--line); padding:13px 20px; gap:11px }
+.avatar { background:linear-gradient(145deg,#9d97fe,#5749cb); border-radius:50%; width:42px; height:42px; display:grid; place-items:center; color:white; font-size:21px; font-weight:600; box-shadow:inset 0 1px 2px #fff5 }
+.contact small { color:var(--sub); font-size:12px; display:block }
+.contact button,.quick-toggle { display:grid; place-items:center; width:36px; height:36px; border-radius:50%; background:var(--incoming); color:var(--ink); flex:none }
+.contact button { margin-left:auto }
+.thread { padding:18px; flex:1; overflow:auto; scrollbar-width:none; overscroll-behavior:contain }
+.stamp { text-align:center; font-size:11px; font-weight:500; color:var(--sub); margin-bottom:20px }
+.bubble {
+  position:relative; width:fit-content; max-width:86%; padding:10px 14px; overflow-wrap:anywhere;
+  font-size:15.5px; letter-spacing:-.22px; line-height:1.32; background:var(--incoming); border-radius:21px; margin-bottom:12px;
+}
+.bubble.user { margin-left:auto; color:white; background:linear-gradient(#1688ff,#0674f5) }
+.bubble:after { content:""; position:absolute; bottom:0; left:-5px; width:16px; height:16px; background:var(--incoming); clip-path:path("M 6 0 Q 7 12 0 15 Q 10 16 16 10 Z") }
+.bubble.user:after { left:auto; right:-5px; transform:scaleX(-1); background:#0674f5 }
+.home-bar { width:108px; height:4px; margin:12px auto 8px; background:var(--ink); border-radius:5px }
+.compose-row { display:flex; align-items:center; gap:9px; padding:8px 14px }
+.composer { display:flex; align-items:center; border:1px solid var(--line); padding:4px 4px 4px 14px; border-radius:28px; flex:1; min-width:0; background:var(--bar) }
+.composer:focus-within { border-color:#258dfc; box-shadow:0 0 0 2px #0878ed22 }
 .composer input { min-width:0; flex:1; font-size:16px; outline:none; background:transparent }
-.composer input::placeholder { color:#696b73 }
-.composer button { background:#0878ed; color:white; border-radius:50%; padding:7px }
-.composer button:disabled { background:#d0d4da }
+.composer input::placeholder { color:var(--sub) }
+.composer button { background:#0878ed; color:white; border-radius:50%; padding:6px }
+.composer button:disabled { opacity:.55 }
+.quick-list { position:absolute; bottom:85px; left:14px; right:14px; background:var(--bar); border:1px solid var(--line); box-shadow:0 10px 32px #0003; border-radius:20px; padding:6px; z-index:1 }
+.quick-list button { display:block; width:100%; text-align:left; padding:10px; font-size:14px; border-radius:14px }
+.quick-list button:hover { background:var(--incoming) }
 .intro h1 { font-size:clamp(40px,4vw,62px); font-weight:600; letter-spacing:-.062em; line-height:1.1 }
 .intro span { color:var(--green) }
 .intro p { color:#566a62; margin:10px 0 22px; font-size:16px }
@@ -76,14 +107,16 @@ dialog::backdrop { background:#0d2a2359 }
  .intro h1 { font-size:36px }
  .intro p { font-size:14px; margin:6px 0 0 }
  .stage,.prompts,.report { width:100% }
- .stage { padding:16px 0 0; border-radius:20px; min-height:0 }
- .device { width:min(92%,370px); height:clamp(274px,40svh,385px); border-radius:32px 32px 0 0; border-width:5px 5px 0 }
- .status,.home-bar,.stamp { display:none }
- .contact { padding:7px; display:flex; justify-content:center; gap:7px }
- .contact div { padding:5px }
- .contact div svg { width:16px; height:16px }
- .bubble { font-size:14px; margin-bottom:8px; padding:7px 11px }
- .thread { padding:12px }
+ .stage { padding:0; background:none; min-height:0 }
+ .handset { width:100%; padding:0; background:none; border-radius:26px; box-shadow:0 6px 18px #17372f15 }
+ .handset:before,.handset:after,.status,.home-bar,.stamp { display:none }
+ .device { height:clamp(342px,49svh,480px); border:1px solid var(--line); border-radius:26px }
+ .contact { padding:9px 15px }
+ .avatar { width:35px; height:35px; font-size:18px }
+ .bubble { font-size:14px; margin-bottom:9px; padding:8px 12px }
+ .thread { padding:14px 17px }
+ .compose-row { padding:8px 12px 12px }
+ .quick-list { bottom:68px }
  .prompts { margin:0; gap:7px }
  .prompts button { line-height:1.3; padding:10px; min-height:52px }
  .report { min-height:0 }
