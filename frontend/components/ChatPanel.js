@@ -1,9 +1,18 @@
 "use client";
-import { useEffect, useRef } from "react";
-import { BatteryFull, Signal, Wifi, ChevronRight, MessagesSquare } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUp, BatteryFull, Signal, Wifi, ChevronRight, MessagesSquare } from "lucide-react";
 import TypingIndicator from "./TypingIndicator";
 
-export default function ChatPanel({ chat, typing }) {
+export default function ChatPanel({ chat, typing, runQuestion }) {
+  const [draft, setDraft] = useState("");
+  const input = useRef(null);
+  function send(e) {
+    e.preventDefault();
+    if (!draft.trim()) return;
+    runQuestion(draft.trim());
+    setDraft("");
+    input.current.focus();
+  }
   const scrollRef = useRef(null);
   useEffect(() => {
     const el = scrollRef.current;
@@ -25,6 +34,14 @@ export default function ChatPanel({ chat, typing }) {
           </div>)}
           {typing && <TypingIndicator/>}
         </div>
+        <form className="composer" onSubmit={send}>
+          <input ref={input} value={draft} onChange={e => setDraft(e.target.value)}
+            placeholder="Ask about your store…" aria-label="Ask about the sample store"
+            maxLength={300} autoComplete="off" enterKeyHint="send" />
+          <button type="submit" disabled={!draft.trim()} aria-label="Send message">
+            <ArrowUp size={21} strokeWidth={3}/>
+          </button>
+        </form>
         <div className="home-bar"/>
       </div>
     </section>

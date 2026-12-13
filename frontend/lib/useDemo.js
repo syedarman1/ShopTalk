@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { DEMO_SCRIPT, DEMO_STORES } from "./demoData.mjs";
 import { composeDemoState } from "./demoSequencer.mjs";
+import { answerDemo } from "./answerDemo.mjs";
 
 // ms after the question bubble that each phase fires.
 const PHASE_DELAYS = { typing: 160, reply: 750, result: 820 };
@@ -10,6 +11,7 @@ const PHASE_DELAYS = { typing: 160, reply: 750, result: 820 };
 const opening = [{ step: DEMO_SCRIPT[1], ts: 0 }, { step: DEMO_SCRIPT[0], ts: 0 }];
 
 export function useDemo() {
+  const [session, setSession] = useState(0);
   const [history, setHistory] = useState(opening); // [{ step, ts }] completed exchanges
   const [current, setCurrent] = useState(null); // { step, phase, ts } | null
   const currentRef = useRef(null); // mirror of `current` for reads inside runQuestion
@@ -27,8 +29,9 @@ export function useDemo() {
   }, []);
 
   const runQuestion = useCallback(
-    (id) => {
-      const step = DEMO_SCRIPT.find((s) => s.id === id);
+    (question) => {
+      const last = currentRef.current?.step;
+      const step = answerDemo(question, last?.context ?? last?.question.toLowerCase().replace(/[?]$/, "") ?? "sales today");
       if (!step) return;
       clearTimers();
       const ts = Date.now();
@@ -54,6 +57,7 @@ export function useDemo() {
   useEffect(() => clearTimers, [clearTimers]); // clear timers on unmount
 
   function reset() {
+    setSession(s => s + 1);
     clearTimers();
     setPhase(null);
     setHistory(opening);
@@ -62,12 +66,13 @@ export function useDemo() {
   const { chat, typing, latest, activity } = composeDemoState(history, current);
   return {
     activity,
-    latest,
+    latest: latest ?? opening.at(-1).step.event,
     stores: DEMO_STORES,
     chat,
     typing,
     questions: DEMO_SCRIPT,
-    selected: current?.step.id ?? opening.at(-1).step.id,
+    session,
+    selected: current?.step.event ? current.step.id : DEMO_SCRIPT.find(s => s.event === latest)?.id,
     reset,
     runQuestion,
   };

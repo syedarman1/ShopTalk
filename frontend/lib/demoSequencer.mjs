@@ -14,17 +14,19 @@ function chatForStep(step, key, includeReply) {
 export function composeDemoState(history, current) {
   const chat = [];
   const activity = [];
+  let latest = null;
   history.forEach(({ step, ts }) => {
     chat.push(...chatForStep(step, ts, true));
+    if (!step.event) return;
+    latest = step.event;
     activity.unshift({ id: `${step.id}-${ts}`, ...step.event, timestamp: ts });
   });
   let typing = false;
-  let latest = history.length ? history[history.length - 1].step.event : null;
   if (current) {
     const { step, phase, ts } = current;
     chat.push(...chatForStep(step, ts, phase === "reply" || phase === "result"));
     typing = phase === "typing";
-    if (phase === "result") {
+    if (phase === "result" && step.event) {
       latest = step.event;
       activity.unshift({ id: `${step.id}-${ts}`, ...step.event, timestamp: ts });
     }

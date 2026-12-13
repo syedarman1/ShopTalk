@@ -38,6 +38,13 @@ dialog::backdrop { background:#0d2a2359 }
 .bubble { width:fit-content; max-width:86%; padding:9px 13px; font-size:15px; letter-spacing:-.22px; line-height:1.33; background:#e9e9ed; border-radius:19px 19px 19px 5px; margin-bottom:11px }
 .bubble.user { margin-left:auto; color:white; background:#0878ed; border-radius:19px 19px 5px 19px }
 .home-bar { width:108px; height:4px; margin:12px auto 8px; background:black; border-radius:5px }
+.bubble { overflow-wrap:anywhere }
+.composer { display:flex; align-items:center; border:1px solid #c5c9cf; padding:4px 4px 4px 15px; border-radius:28px; margin:4px 14px 10px }
+.composer:focus-within { border-color:#0878ed; box-shadow:0 0 0 2px #0878ed22 }
+.composer input { min-width:0; flex:1; font-size:16px; outline:none; background:transparent }
+.composer input::placeholder { color:#696b73 }
+.composer button { background:#0878ed; color:white; border-radius:50%; padding:7px }
+.composer button:disabled { background:#d0d4da }
 .intro h1 { font-size:clamp(40px,4vw,62px); font-weight:600; letter-spacing:-.062em; line-height:1.1 }
 .intro span { color:var(--green) }
 .intro p { color:#566a62; margin:10px 0 22px; font-size:16px }
